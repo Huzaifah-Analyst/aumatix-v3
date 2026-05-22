@@ -1,0 +1,198 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --paper: #f3ecde;
+  --paper-2: #ece3cf;
+  --ink: #15130f;
+  --ink-soft: #3a342a;
+  --rule: rgba(21, 19, 16, 0.06);
+  --rule-2: rgba(21, 19, 16, 0.12);
+  --accent: #d83a16;     /* vermillion */
+  --accent-2: #1f3b2d;   /* deep moss for contrast */
+  --shadow: 0 1px 0 rgba(21, 19, 16, 0.08);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: "Bricolage Grotesque", system-ui, sans-serif;
+  font-optical-sizing: auto;
+  scroll-behavior: smooth;
+}
+
+body {
+  overflow-x: hidden;
+  cursor: default;
+}
+
+/* Paper grain effect */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 100;
+  mix-blend-mode: multiply;
+  opacity: 0.38;
+  background-image:
+    radial-gradient(rgba(21, 19, 16, 0.04) 1px, transparent 1px),
+    radial-gradient(rgba(21, 19, 16, 0.02) 1px, transparent 1.5px);
+  background-size: 3px 3px, 7px 7px;
+  background-position: 0 0, 1px 2px;
+}
+
+.mono {
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+  letter-spacing: 0.02em;
+}
+
+.serif {
+  font-family: "Instrument Serif", Georgia, serif;
+  font-weight: 400;
+}
+
+.it {
+  font-style: italic;
+}
+
+/* Double Rule Line */
+.rule-double {
+  border-top: 1.5px solid var(--ink);
+  border-bottom: 0.5px solid var(--ink);
+  height: 5px;
+  background: var(--paper);
+}
+
+/* News Ticker / Marquee */
+@keyframes ticker {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.ticker-animation {
+  animation: ticker 42s linear infinite;
+}
+
+.ticker-animation:hover {
+  animation-play-state: paused;
+}
+
+/* Custom interactive structures */
+.placeholder-box {
+  aspect-ratio: 16/9;
+  border: 1.5px solid var(--ink);
+  background: repeating-linear-gradient(135deg, transparent 0 9px, var(--ink) 9px 10px);
+  position: relative;
+  overflow: hidden;
+  transition: all 0.4s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.placeholder-box::after {
+  content: attr(data-label);
+  position: absolute;
+  left: 10px;
+  bottom: 10px;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  background: var(--paper);
+  padding: 3px 7px;
+  border: 1px solid var(--ink);
+  z-index: 2;
+}
+
+.placeholder-box:hover {
+  transform: scale(1.015);
+  box-shadow: 4px 4px 0 var(--ink);
+}
+
+.placeholder-box.ph-tint::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--accent);
+  mix-blend-mode: multiply;
+  opacity: 0.45;
+  transition: opacity 0.3s;
+}
+
+.placeholder-box.ph-tint:hover::before {
+  opacity: 0.3;
+}
+
+.placeholder-box.ph-moss::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--accent-2);
+  mix-blend-mode: multiply;
+  opacity: 0.5;
+  transition: opacity 0.3s;
+}
+
+.placeholder-box.ph-moss:hover::before {
+  opacity: 0.35;
+}
+
+/* Wobble Animation for stamp */
+@keyframes stamp-wobble {
+  0%, 100% {
+    transform: rotate(-8deg);
+  }
+  50% {
+    transform: rotate(-3deg) scale(1.03);
+  }
+}
+
+.stamp-active {
+  animation: stamp-wobble 8s ease-in-out infinite;
+}
+
+/* Custom Scrollbar to match paper/ink theme */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--paper);
+  border-left: 1.5px solid var(--ink);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--ink);
+  border: 2px solid var(--paper);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--accent);
+}
+
+/* Input Fields styling */
+.paper-input {
+  background: var(--paper);
+  border: 1.5px solid var(--ink);
+  color: var(--ink);
+  font-family: "JetBrains Mono", monospace;
+  transition: all 0.25s ease;
+}
+
+.paper-input:focus {
+  border-color: var(--accent);
+  background: var(--paper-2);
+  outline: none;
+  box-shadow: 2px 2px 0 var(--ink);
+}
